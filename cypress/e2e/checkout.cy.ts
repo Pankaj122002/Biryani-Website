@@ -38,6 +38,13 @@ describe('Checkout Flow', () => {
     
     // Verify WhatsApp button is present
     cy.contains('button', 'Send Order To WhatsApp').should('be.visible')
+    
+    // Verify the new workflow steps are present
+    cy.contains('Complete Your Order in 4 Easy Steps').should('be.visible')
+    cy.contains('1. Send Order').should('be.visible')
+    cy.contains('2. Get QR Code').should('be.visible')
+    cy.contains('3. Pay & Screenshot').should('be.visible')
+    cy.contains('4. Ready Time').should('be.visible')
   })
 
   it('should show empty cart state when nothing is added', () => {

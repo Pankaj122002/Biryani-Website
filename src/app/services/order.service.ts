@@ -88,11 +88,11 @@ export class OrderService {
       message += `Special Instructions: ${order.specialInstructions}\n\n`;
     }
 
-    message += `Owner Action Required\n`;
-    message += `Reply with:\n`;
-    message += `CONFIRM - to confirm order\n`;
-    message += `CANCEL - to reject order\n\n`;
-    message += `Pickup/Dine-in time will be communicated after confirmation.`;
+    message += `Order Status: PENDING PAYMENT\n`;
+    message += `Owner Action Required:\n`;
+    message += `1. Reply with Payment QR Code.\n`;
+    message += `2. Wait for customer to send payment screenshot.\n`;
+    message += `3. Once verified, reply with "Order Confirmed" and ready time (e.g., Ready in X mins).\n`;
 
     return message;
   }
