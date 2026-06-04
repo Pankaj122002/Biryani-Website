@@ -8,11 +8,13 @@ This project is a high-performance, responsive, 100% vegetarian restaurant web a
 
 *   **Business Name:** Badshah Veg Biryani
 *   **Specialty:** 100% Pure Vegetarian Biryani & Soya Chaap (Railway Road, Muradnagar, UP)
+*   **Live Production URL:** [https://biryani-website-three.vercel.app](https://biryani-website-three.vercel.app)
 *   **Tech Stack:** 
     *   **Core:** Angular 19+ (Standalone Components, TypeScript, RxJS)
     *   **Styling:** Vanilla CSS, Bootstrap 5, Bootstrap Icons (Modern, glassmorphic dark-mode / vibrant layout)
     *   **End-to-End (E2E) Testing:** Cypress
     *   **Integration:** WhatsApp API for ordering, Google Maps for location tracking
+    *   **Hosting & Deployment:** Vercel (CI/CD integrated with GitHub, with SPA routing redirection rules configured in `vercel.json`)
 
 ---
 
@@ -118,6 +120,11 @@ CANCEL - to reject order
 
 Pickup/Dine-in time will be communicated after confirmation.
 ```
+
+### E. Scannable QR Code Menu
+*   The homepage features an interactive, dynamic QR code container wrapper.
+*   The QR code image points directly to the live deployed menu: `https://biryani-website-three.vercel.app/menu`.
+*   The QR code image asset is pre-generated at 300x300px and stored locally at [menu-qr.png](file:///d:/Biryani%20Website/src/assets/images/menu-qr.png) to guarantee fast loading without relying on external APIs at runtime.
 
 ---
 
