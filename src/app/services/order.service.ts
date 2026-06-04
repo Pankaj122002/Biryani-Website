@@ -65,34 +65,36 @@ export class OrderService {
   generateWhatsAppMessage(order: Order): string {
     let message = '';
 
-    message += `New Order — Badshah Veg Biryani\n\n`;
-    message += `Order ID: ${order.orderId}\n`;
-    message += `Date: ${order.date}\n`;
-    message += `Time: ${order.time}\n\n`;
+    message += `*🔥 New Order — Badshah Veg Biryani*\n\n`;
 
-    message += `Customer Details\n`;
-    message += `Name: ${order.customerName}\n`;
-    message += `Phone: ${order.customerPhone}\n`;
-    message += `Order Type: ${order.orderType}\n\n`;
+    message += `*📋 ORDER DETAILS*\n`;
+    message += `• *Order ID:* ${order.orderId}\n`;
+    message += `• *Date:* ${order.date}\n`;
+    message += `• *Time:* ${order.time}\n\n`;
 
-    message += `Items Ordered\n`;
+    message += `*👤 CUSTOMER DETAILS*\n`;
+    message += `• *Name:* ${order.customerName}\n`;
+    message += `• *Phone:* ${order.customerPhone}\n`;
+    message += `• *Order Type:* ${order.orderType}\n\n`;
+
+    message += `*🛒 ITEMS ORDERED*\n`;
     order.items.forEach(item => {
       const itemTotal = item.menuItem.price * item.quantity;
-      message += `- ${item.menuItem.name} x ${item.quantity} = Rs. ${itemTotal}\n`;
+      message += `• ${item.menuItem.name} x ${item.quantity} = *Rs. ${itemTotal}*\n`;
     });
     message += `\n`;
 
-    message += `Total Amount: Rs. ${order.total}\n\n`;
+    message += `💰 *Total Amount:* *Rs. ${order.total}*\n\n`;
 
     if (order.specialInstructions && order.specialInstructions.trim()) {
-      message += `Special Instructions: ${order.specialInstructions}\n\n`;
+      message += `📝 *Special Instructions:* _${order.specialInstructions}_\n\n`;
     }
 
-    message += `Order Status: PENDING PAYMENT\n`;
-    message += `Owner Action Required:\n`;
-    message += `1. Reply with Payment QR Code.\n`;
-    message += `2. Wait for customer to send payment screenshot.\n`;
-    message += `3. Once verified, reply with "Order Confirmed" and ready time (e.g., Ready in X mins).\n`;
+    message += `📌 *Order Status:* *PENDING PAYMENT*\n\n`;
+    message += `⚡ *Owner Action Required:*\n`;
+    message += `1️⃣ Reply with Payment QR Code.\n`;
+    message += `2️⃣ Wait for customer to send payment screenshot.\n`;
+    message += `3️⃣ Once verified, reply with "Order Confirmed" and ready time (e.g., Ready in X mins).\n`;
 
     return message;
   }
