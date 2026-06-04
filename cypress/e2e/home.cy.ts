@@ -7,7 +7,7 @@ describe('Home Page', () => {
     cy.contains('h1', 'Badshah Veg Biryani')
     cy.contains('Muradnagar Ki Famous Veg Biryani')
     cy.contains('a', 'Call Now').should('have.attr', 'href').and('include', 'tel:')
-    cy.contains('a', 'Order on WhatsApp').should('have.attr', 'href').and('include', 'wa.me')
+    cy.contains('a', 'Order on WhatsApp').should('have.attr', 'href').and('include', '/menu')
   })
 
   it('should have working navigation links', () => {
