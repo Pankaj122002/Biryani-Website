@@ -47,8 +47,36 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto;
+  flex-shrink: 0;
 }
 
 .bg-whatsapp {
   background-color: #25D366 !important;
+}
+
+@media (max-width: 767px) {
+  .workflow-line {
+    top: 30px;
+    bottom: 30px;
+    left: 30px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  
+  .workflow-step {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .step-icon {
+    margin: 0 15px 0 0 !important;
+  }
+  
+  .step-text {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
 }
