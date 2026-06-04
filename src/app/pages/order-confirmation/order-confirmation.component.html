@@ -1,0 +1,69 @@
+<div class="container section-padding min-vh-100 mt-5 pt-5 d-flex align-items-center justify-content-center animate-fadeInUp">
+  <div class="confirmation-container w-100" style="max-width: 700px;" *ngIf="order">
+    
+    <div class="text-center mb-4 d-print-none">
+      <p class="text-secondary-custom mb-3">Click the button below to send your order to our WhatsApp.</p>
+      
+      <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-4">
+        <button type="button" class="btn btn-whatsapp btn-lg px-5 py-3 rounded-pill fw-bold" (click)="sendToWhatsApp()">
+          <i class="bi bi-whatsapp me-2"></i> Send Order To WhatsApp
+        </button>
+        <button type="button" class="btn btn-secondary-custom btn-lg px-4 rounded-pill fw-bold" routerLink="/cart">
+          <i class="bi bi-pencil me-2"></i> Edit Order
+        </button>
+      </div>
+    </div>
+
+    <div class="card premium-card border-0 p-4 p-md-5 mb-4 order-details-card">
+      <div class="row g-4 mb-4">
+        <div class="col-sm-6">
+          <div class="small text-secondary-custom mb-1">Order ID</div>
+          <div class="fw-bold text-primary-custom fs-5">{{ order.orderId }}</div>
+        </div>
+        <div class="col-sm-6 text-sm-end">
+          <div class="small text-secondary-custom mb-1">Order Date & Time</div>
+          <div class="fw-bold">{{ order.date }} | {{ order.time }}</div>
+        </div>
+        
+        <div class="col-sm-6">
+          <div class="small text-secondary-custom mb-1">Customer Name</div>
+          <div class="fw-bold">{{ order.customerName }}</div>
+        </div>
+        <div class="col-sm-6 text-sm-end">
+          <div class="small text-secondary-custom mb-1">Mobile Number</div>
+          <div class="fw-bold">{{ order.customerPhone }}</div>
+        </div>
+        
+        <div class="col-sm-6">
+          <div class="small text-secondary-custom mb-1">Order Type</div>
+          <span class="badge bg-cream text-dark border border-secondary px-3 py-2 fs-6 rounded-pill">{{ order.orderType }}</span>
+        </div>
+      </div>
+
+      <hr class="text-muted opacity-25 mb-4">
+      
+      <h5 class="fw-bold mb-4">Items Ordered</h5>
+      
+      <div class="mb-3" *ngFor="let item of order.items">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="fw-bold">{{ item.menuItem.name }} &times; {{ item.quantity }}</span>
+          <span class="fw-bold">₹{{ item.menuItem.price * item.quantity }}</span>
+        </div>
+        <div class="small text-secondary-custom">₹{{ item.menuItem.price }} &times; {{ item.quantity }} = ₹{{ item.menuItem.price * item.quantity }}</div>
+      </div>
+
+      <hr class="text-muted opacity-25 my-4">
+      
+      <div class="d-flex justify-content-between align-items-center bg-cream p-3 rounded">
+        <span class="fs-4 fw-bold">Grand Total</span>
+        <span class="fs-2 fw-bold text-primary-custom">₹{{ order.total }}</span>
+      </div>
+
+      <div class="mt-4 p-3 bg-light rounded border" *ngIf="order.specialInstructions">
+        <div class="small text-secondary-custom mb-1 fw-bold">Special Instructions:</div>
+        <div class="fst-italic text-dark">{{ order.specialInstructions }}</div>
+      </div>
+    </div>
+
+  </div>
+</div>
